@@ -22,12 +22,25 @@ includes = [".mise/tasks/markdown-lib.toml", "tasks.toml"]
 # fallback -- CI exercises the fallback path, local luajit (if on PATH, the
 # test task prefers it) exercises the native path.
 #
-# Deliberately the registry-default vfox backend: the asdf mise-lua plugin
-# hard-fails when its bundled LuaRocks install trips (unauthenticated GitHub
-# API lookup -> 403 rate limit), while vfox-lua treats that sub-step as
-# non-fatal -- and this repo needs no LuaRocks at all.
-lua = "5.1.5"
+# The interpreter itself is pinned in the [tools."http:lua"] table below.
 # Lua formatter (prebuilt binary; config in stylua.toml)
 "aqua:JohnnyMorganz/StyLua" = "2.5.2"
 # Lua linter (prebuilt binary; config in selene.toml + the c4.yml std library)
 "github:Kampfkarren/selene" = "0.32.0"
+
+# Built from the lua.org source tarball (sha256 locked in mise.lock) with the
+# portable `posix` make target. Not the registry-default vfox-lua plugin: for
+# Lua < 5.4 it runs `make linux`, which compiles and links GNU readline, and
+# the GitHub-hosted ubuntu-24.04 runner ships no readline headers, so every
+# CI job died in `mise install` (readline/readline.h: No such file or
+# directory). The test suites never use the interactive REPL, so readline buys
+# nothing, and `posix` builds the same way on Linux and macOS. Not the asdf
+# mise-lua plugin either: it hard-fails when its bundled LuaRocks install
+# trips (unauthenticated GitHub API lookup -> 403 rate limit), and this repo
+# needs no LuaRocks at all.
+[tools."http:lua"]
+version = "5.1.5"
+url = "https://www.lua.org/ftp/lua-{{ version }}.tar.gz"
+strip_components = 1
+bin_path = "bin"
+postinstall = 'make -C "$MISE_TOOL_INSTALL_PATH" posix install INSTALL_TOP="$MISE_TOOL_INSTALL_PATH"'
