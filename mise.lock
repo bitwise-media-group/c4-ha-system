@@ -78,27 +78,37 @@ checksum = "sha256:c5d5d087daa8e38bd71680b2202a407e5d4bc00fd584a648dec17ef9b29a2
 url = "https://github.com/Kampfkarren/selene/releases/download/0.31.0/selene-0.31.0-windows.zip"
 url_api = "https://api.github.com/repos/Kampfkarren/selene/releases/assets/425780002"
 
-[[tools.lua]]
+[[tools."http:lua"]]
 version = "5.1.5"
-backend = "vfox:mise-plugins/vfox-lua"
+backend = "http:lua"
 
-[tools.lua."platforms.linux-arm64"]
+[tools."http:lua".options]
+strip_components = "1"
+
+[tools."http:lua"."platforms.linux-arm64"]
+checksum = "sha256:2640fc56a795f29d28ef15e13c34a47e223960b0240e8cb0a82d9b0738695333"
 url = "https://www.lua.org/ftp/lua-5.1.5.tar.gz"
 
-[tools.lua."platforms.linux-arm64-musl"]
+[tools."http:lua"."platforms.linux-arm64-musl"]
+checksum = "sha256:2640fc56a795f29d28ef15e13c34a47e223960b0240e8cb0a82d9b0738695333"
 url = "https://www.lua.org/ftp/lua-5.1.5.tar.gz"
 
-[tools.lua."platforms.linux-x64"]
+[tools."http:lua"."platforms.linux-x64"]
+checksum = "sha256:2640fc56a795f29d28ef15e13c34a47e223960b0240e8cb0a82d9b0738695333"
 url = "https://www.lua.org/ftp/lua-5.1.5.tar.gz"
 
-[tools.lua."platforms.linux-x64-musl"]
+[tools."http:lua"."platforms.linux-x64-musl"]
+checksum = "sha256:2640fc56a795f29d28ef15e13c34a47e223960b0240e8cb0a82d9b0738695333"
 url = "https://www.lua.org/ftp/lua-5.1.5.tar.gz"
 
-[tools.lua."platforms.macos-arm64"]
+[tools."http:lua"."platforms.macos-arm64"]
+checksum = "sha256:2640fc56a795f29d28ef15e13c34a47e223960b0240e8cb0a82d9b0738695333"
 url = "https://www.lua.org/ftp/lua-5.1.5.tar.gz"
 
-[tools.lua."platforms.macos-x64"]
+[tools."http:lua"."platforms.macos-x64"]
+checksum = "sha256:2640fc56a795f29d28ef15e13c34a47e223960b0240e8cb0a82d9b0738695333"
 url = "https://www.lua.org/ftp/lua-5.1.5.tar.gz"
 
-[tools.lua."platforms.windows-x64"]
+[tools."http:lua"."platforms.windows-x64"]
+checksum = "sha256:2640fc56a795f29d28ef15e13c34a47e223960b0240e8cb0a82d9b0738695333"
 url = "https://www.lua.org/ftp/lua-5.1.5.tar.gz"
